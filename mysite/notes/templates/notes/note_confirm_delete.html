@@ -1,0 +1,17 @@
+{% extends "notes/base.html" %}
+{% block title %}Delete Note{% endblock %}
+{% block content %}
+<h2>Delete "{{ note.title }}"?</h2>
+<form method="post">
+  {# FLAW 5 (CSRF): No CSRF token and CsrfViewMiddleware is disabled in settings.py. #}
+  {# A malicious page can silently POST to this URL and delete the note while the    #}
+  {# user is logged in, without their knowledge or consent.                          #}
+  {# FIX: Re-enable CsrfViewMiddleware in settings.py and add the token below:      #}
+  {# {% csrf_token %}                                                                 #}
+  <p>This cannot be undone.</p>
+  <div class="actions">
+    <button type="submit" class="btn">Confirm Delete</button>
+    <a href="/notes/{{ note.pk }}/" class="btn">Cancel</a>
+  </div>
+</form>
+{% endblock %}

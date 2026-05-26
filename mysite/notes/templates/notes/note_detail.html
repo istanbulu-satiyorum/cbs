@@ -1,0 +1,11 @@
+{% extends "notes/base.html" %}
+{% block title %}{{ note.title }}{% endblock %}
+{% block content %}
+<h2>{{ note.title }}</h2>
+<div style="white-space: pre-wrap; margin: 16px 0;">{{ note.text_body }}</div>
+<div class="actions">
+  <a href="/notes/{{ note.pk }}/edit/" class="btn">Edit</a>
+  <a href="/notes/{{ note.pk }}/delete/" class="btn">Delete</a>
+  <a href="/" class="btn">Back</a>
+</div>
+{% endblock %}

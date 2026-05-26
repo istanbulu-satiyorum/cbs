@@ -1,0 +1,18 @@
+{% extends "notes/base.html" %}
+{% block title %}{{ action }} Note{% endblock %}
+{% block content %}
+<h2>{{ action }} Note</h2>
+<form method="post">
+  {% csrf_token %}
+  <label for="title">Title</label>
+  <input type="text" id="title" name="title" value="{{ note.title|default:'' }}" autofocus>
+
+  <label for="body">Body</label>
+  <textarea id="body" name="body">{{ note.text_body|default:'' }}</textarea>
+
+  <div class="actions">
+    <button type="submit" class="btn">Save</button>
+    <a href="/" class="btn">Cancel</a>
+  </div>
+</form>
+{% endblock %}

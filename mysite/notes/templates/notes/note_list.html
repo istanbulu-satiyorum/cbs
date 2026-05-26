@@ -1,0 +1,24 @@
+{% extends "notes/base.html" %}
+{% block title %}My Notes{% endblock %}
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+  <h2>My Notes</h2>
+  <a href="/notes/new/" class="btn">Add New Note</a>
+</div>
+
+<form method="get" style="margin-bottom:20px;">
+  <input type="text" name="q" value="{{ query }}" placeholder="Search notes" style="width:60%; display:inline-block; margin-bottom:0;">
+  <button type="submit" class="btn" style="margin-left:8px;">Search</button>
+  {% if query %}<a href="/" class="btn" style="margin-left:4px;">Clear</a>{% endif %}
+</form>
+
+{% for note in notes %}
+  <div class="note-card">
+    <h3><a href="/notes/{{ note.pk }}/">{{ note.title }}</a></h3>
+    <div class="actions">
+      <a href="/notes/{{ note.pk }}/edit/" class="btn">Edit Note</a>
+      <a href="/notes/{{ note.pk }}/delete/" class="btn">Delete Note</a>
+    </div>
+  </div>
+{% endfor %}
+{% endblock %}

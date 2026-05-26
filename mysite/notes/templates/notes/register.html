@@ -1,0 +1,22 @@
+{% extends "notes/base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<h2>Create an account</h2>
+<form method="post">
+  {% csrf_token %}
+  <label for="username">Username</label>
+  <input type="text" id="username" name="username" class="auth-input" autofocus>
+
+  <label for="password">Password</label>
+  <input type="password" id="password" name="password" class="auth-input">
+
+  <label for="confirm_password">Password Again</label>
+  <input type="password" id="confirm_password" name="confirm_password" class="auth-input">
+
+  <label for="security_answer">What is the name of your first pet? <small>(used to recover your account)</small></label>
+  <input type="text" id="security_answer" name="security_answer" class="auth-input">
+
+  <button type="submit" class="btn">Register</button>
+</form>
+<p>Already have an account? <a href="/login/" class="btn">Log in</a></p>
+{% endblock %}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Notes{% endblock %}</title>
+  <style>
+    body { font-family: sans-serif; max-width:820px; margin: 48px auto; padding: 0 25px; color: #100f0f; }
+    h1, h2, h3 { font-weight: normal; margin-top: 0; }
+    nav { display: flex; gap: 10px; align-items: center; border-bottom: 1px solid #ddd; padding-bottom: 15px; margin-bottom: 24px; }
+    nav .brand { text-decoration: none; color: #1a1717; }
+    .spacer { flex: 1; }
+    .btn { display: inline-block; padding: 6px 17px; border: 1px solid #333; border-radius: 4px; cursor: pointer; font-size: 17px; text-decoration: none; background: white; color: #090909; }
+    .btn:hover { background: #ffffff; }
+    input[type=text], input[type=password], textarea {
+      width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid #ccc;
+      border-radius: 4px; font-size: 14px; margin-bottom:15px;
+    }
+    .auth-input { width: 25%; }
+    textarea { height: 160px; resize: vertical; }
+    label { display: block; margin-bottom: 4px; }
+    .messages { list-style: none; padding: 0; margin-bottom: 18px; }
+    .messages li { padding: 10px; border-radius: 4px; margin-bottom: 12px; }
+    .messages .error   { background: #ffe0e0; color: rgb(7, 7, 7); }
+    .messages .success { background: #e0ffe0; color: rgb(6, 6, 6); }
+    .note-card { border: 1px solid #ddd; border-radius: 6px; padding: 16px; margin-bottom:15px; }
+    .note-card h3 { margin: 0 0 12px; }
+    .note-card a { text-decoration: none; color: #333; }
+    .actions { display: flex; gap: 12px; margin-top:15px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/" class="brand">Notes</a>
+    <span class="spacer"></span>
+    {% if user.is_authenticated %}
+      <span>{{ user.username }}</span>
+      <a href="/logout/" class="btn">Log out</a>
+    {% else %}
+      <a href="/login/" class="btn">Log in</a>
+      <a href="/register/" class="btn">Register</a>
+    {% endif %}
+  </nav>
+
+  {% if messages %}
+    <ul class="messages">
+      {% for message in messages %}
+        <li class="{{ message.tags }}">{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {% block content %}{% endblock %}
+</body>
+</html>
